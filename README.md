@@ -8,7 +8,7 @@
 
 # dump_env
 
-Allows inspection of the macOS or Mac Os X system environment variables before any shell has affected the environment.
+Dump current system environment variables to a file. Allows inspection of the macOS or Mac Os X system environment variables before any shell has affected the environment.
 
 # Building and installing
 
