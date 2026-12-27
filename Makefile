@@ -20,15 +20,19 @@ all: $(BUNDLE)
 
 $(BUNDLE): $(BIN) $(PLIST)
 	codesign --force --deep --sign - $(BUNDLE)
+	@printf '\n'
 	@touch $(BUNDLE)
 
 $(BIN): $(SRC)
+	@printf '\n'
 	mkdir -p $(MACOS)
 	$(CC) $(CFLAGS) $< -o $@
 
 $(PLIST):
+	@printf '\n'
 	mkdir -p $(BUNDLE)/Contents
-	printf '%s\n' \
+	@printf 'Generating plist...\n'
+	@printf '%s\n' \
 		'<?xml version="1.0" encoding="UTF-8"?>' \
 		'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">' \
 		'<plist version="1.0">' \
@@ -42,5 +46,8 @@ $(PLIST):
 		'</dict>' \
 		'</plist>' > $@
 
+	@printf '\n'
 clean:
+	@printf '\n'
 	rm -rf $(BUILD_DIR)
+	@printf '\n'
