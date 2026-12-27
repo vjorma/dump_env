@@ -11,11 +11,14 @@
 ## Build
 
 Here are the steps for building the dump_env executable packaged in macOS
-or Mac OS X Application Bundle (an app).
+or Mac OS X application bundle (an app).
 
 ```sh
 make
 ```
+
+I have tested the build on macOS Big Sur 11.7.11 (Intel) and Mac OS X Leopard
+10.5.8 (PowerPC) but it should succeed on any version.
 
 ## Install
 
