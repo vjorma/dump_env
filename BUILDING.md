@@ -1,3 +1,11 @@
+
+<!--
+* [dump_env](https://github.com/vjorma/dump_env)
+*
+* Copyright (c) 2026 Ville Jorma
+* SPDX-License-Identifier: MIT
+-->
+
 # Building with Make
 
 ## Build
@@ -11,7 +19,7 @@ make
 
 ## Install
 
-After succesfull build, the app may be found under directory build. It can be
+After a succesfull build, the app may be found under directory build. It can be
 ran by double-clicking dump_env.app in Finder.
 
 The app can be copied to any location, including the Applications folder.

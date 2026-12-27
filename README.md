@@ -1,9 +1,9 @@
 
 <!--
-[dump_env](https://github.com/vjorma/dump_env)
-
-Copyright (c) 2026 Ville Jorma
-SPDX-License-Identifier: MIT
+* [dump_env](https://github.com/vjorma/dump_env)
+* 
+* Copyright (c) 2026 Ville Jorma
+* SPDX-License-Identifier: MIT
 -->
 
 # dump_env
