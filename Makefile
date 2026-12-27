@@ -19,7 +19,7 @@ CFLAGS    := -Wall -Wextra -O2
 all: $(BUNDLE)
 
 $(BUNDLE): $(BIN) $(PLIST)
-	codesign --force --deep --sign - $(BUNDLE)
+	codesign --force --sign - $(BUNDLE)
 	@printf '\n'
 	@touch $(BUNDLE)
 
