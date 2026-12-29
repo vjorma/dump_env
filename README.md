@@ -15,18 +15,24 @@ The environment variables (*especially* `PATH` but also `LD_LIBRARY_PATH` and
 many others) affect the way your system works in so many ways that sometimes it
 becomes unexpected.
 
-The Posix standard requires that every new process that is started must be given
-an environment. In a Unix system this is implemented so that a pointer is given
-to the newly created process.
-
-
 Understanding the environment is crucial for secure, predictable and
 reproducible system administration.
 
-The macOS kernel is not a Unix process and it does not have an environment.
-When the kernel manufactures `launchd` (PID 1), it explicitly sets launchd's
-environment pointer to null. That is, `launchd` starts with an empty
-environment.
+The Posix standard requires that every new process that is started must be given
+an environment. In a Unix system this is implemented so that a pointer
+(`extern char **environ;`) is given
+to the newly created process. This pointer points to an array of null-terminated
+strings. This array is also called the environment table. Each string is a
+name-value pair of format `NAME=VALUE` and is also called an environment
+variable.
+
+In this context, the standard doesn't require the environment table to contain
+any environment variables: an empty table may be given to a new process.
+
+The macOS kernel is not a Unix process and it does not have an environment at
+all – not even an empty table.  When the kernel manufactures `launchd` (PID 1),
+it explicitly sets launchd's environment pointer to null. That is, `launchd`
+starts with an empty environment table.
 
 The environment begins to get populated by `launchd` before it spawns it's first
 child process. When the first system daemons, `syslogd` and `opendirectoryd` are
@@ -91,7 +97,7 @@ Unfortunately this doesn't work with any system binaries any more because macOS 
 
 When you start a shell - any shell in any way - the environment will look completely different. Even if you don't set any variables in shell startup scripts yourself, the shell certainly does. Even the terminal emulator program you use to start the shell can alter the environment.
 
-# The dump_env utility
+# The dump\_env utility
 
 This little app allows you to see the environment as it is before a shell has altered it. Obviously you can't run it from a shell to do that. That's why it builds as a macOS application bundle you can run by double-clicking it in Finder. It needs to be an app and not a single command line binary because when you start a command line binary with Finder, it will start a shell first!
 
@@ -101,6 +107,9 @@ See the [BUILDING](BUILDING.md) document.
 
 # References
 
-- My favorite search engine is [Duck Duck Go](https://manp.gs/mac/3/setenv)
+
+- POSIX: [Environment variables](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html)
+- getenv, putenv, setenv, unsetenv — environment variable functions [getenv(3)](https://manp.gs/mac/3/setenv)
+- dot — execute commands in the current environment [dot(2)](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_19)
 
 
