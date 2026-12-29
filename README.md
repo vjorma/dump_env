@@ -5,10 +5,76 @@
 * Copyright (c) 2026 Ville Jorma
 * SPDX-License-Identifier: MIT
 -->
+# MacOS Environment
+
+The environment variables (*especially* PATH but also LD_LIBRARY_PATH and many others) affect the way system works in so many ways that sometimes it becomes unexpected. Understanding the environment is crucial for secure, predictable and reproducible system administration.
+
+When macOS kernel manufactures launchd (PID 1) it explicitly sets launchd's environment pointer to null.
+That is, launchd starts with an empty environment.
+
+The environment begins to get populated by launchd before it spawns it's first child process. When first system daemons, syslogd and opendirectoryd are started, launchd has allready populated the environment with a minimal default environment table.
+
+PATH is set to /usr/bin:/bin:/usr/sbin:/sbin. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
+
+```sh
+strings /sbin/launchd | grep "PATH="
+```
+```
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+```
+
+It has been injected there
+at compile-time via a C preprocessor macro _PATH_STDPATH from a header file. Just for fun, you
+can see it there:
+
+```sh
+grep -B 1 _PATH_STDPATH  `xcrun --show-sdk-path`/usr/include/paths.h
+```
+Apparently they call it "All standard utilities path":
+
+```
+/* All standard utilities path. */
+#define	_PATH_STDPATH	"/usr/bin:/bin:/usr/sbin:/sbin"
+```
+
+
+when loginwindow has succesfully authenticated the user, launchd populates user-specific defaults HOME, USER,
+LOGNAME and SHELL consulted from opendirectory. TMPDIR invented by launchd. SSH_AUTH_SOCK and SECURITYSESSIONID
+for sockets.
+
+ and XPC_FLAGS and XPC_SERVICE_NAME
+per spawned job. Environment variables matching socket file descriptor numbers are set if a daemon defines
+named sockets.
+
+Later PATH is expanded by /usr/libexec/path_helper from /etc/zprofile or /etc/profile. Theese read /etc/paths
+and /etc/paths.d/*
+
+future path of /sbin/launchd and empty envp are compiled in XNU kernel binary bsd/kern/kern_exec.c.
+
+header.libsystem_c ( in paths.h
+
+Job-specific variables as .plist files unde /System/Library/LaunchDaemons, /Library/LaunchDaemons and LaunchAgents/
+
+
+
+
+# Environment of a running process
+
+PS lets you see the environment a process started with:
+
+```zsh
+ps eww -p PID
+```
+
+Unfortunately this doesn't work with any system binaries any more because macOS has introduced application sandboxing and signed system volume.
+
+# The shell
+
+When you start a shell - any shell in any way - the environment will look completely different. Even if you don't set any variables in shell startup scripts yourself, the shell certainly does. Even the terminal emulator program you use to start the shell can alter the environment.
 
 # dump_env
 
-Dump current system environment variables to a file. Allows inspection of the macOS or Mac Os X system environment variables before any shell has affected the environment.
+This little app allows you to see the environment as it is before a shell has altered it. Obviously you can't run it from a shell to do that. That's why it builds as a macOS application bundle you can run by double-clicking it in Finder. It needs to be an app and not a single command line binary because when you start a command line binary with Finder, it will start a shell first!
 
 # Building and installing
 
