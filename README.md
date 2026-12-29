@@ -7,7 +7,7 @@
 -->
 # MacOS Environment
 
-The environment variables (*especially* PATH but also LD_LIBRARY_PATH and many others) affect the way system works in so many ways that sometimes it becomes unexpected. Understanding the environment is crucial for secure, predictable and reproducible system administration.
+The environment variables (*especially* `PATH` but also LD_LIBRARY_PATH and many others) affect the way system works in so many ways that sometimes it becomes unexpected. Understanding the environment is crucial for secure, predictable and reproducible system administration.
 
 When macOS kernel manufactures launchd (PID 1) it explicitly sets launchd's environment pointer to null.
 That is, launchd starts with an empty environment.
@@ -19,9 +19,9 @@ PATH is set to /usr/bin:/bin:/usr/sbin:/sbin. Where did launchd get this idea? I
 ```sh
 strings /sbin/launchd | grep "PATH="
 ```
-```
-PATH=/usr/bin:/bin:/usr/sbin:/sbin
-```
+
+> PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
 
 It has been injected there
 at compile-time via a C preprocessor macro _PATH_STDPATH from a header file. Just for fun, you
