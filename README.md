@@ -13,21 +13,22 @@
 
 The environment variables (*especially* `PATH` but also `LD_LIBRARY_PATH` and
 many others) affect the way your system works in so many ways that sometimes it
-becomes unexpected.
+may seem confusing and even mysterious.
 
 Understanding the environment is crucial for secure, predictable and
 reproducible system administration.
 
 The Posix standard requires that every new process that is started must be given
 an environment. In a Unix system this is implemented so that a pointer
-(`extern char **environ;`) is given
-to the newly created process. This pointer points to an array of null-terminated
-strings. This array is also called the environment table. Each string is a
-name-value pair of format `NAME=VALUE` and is also called an environment
-variable.
+(`extern char **environ;`) is given to the newly created process. This pointer
+points to an array of null-terminated strings. This array is also called the
+environment table. Each string is a name-value pair of format `NAME=VALUE` and
+is also called an environment variable.
 
 In this context, the standard doesn't require the environment table to contain
-any environment variables: an empty table may be given to a new process.
+any environment variables: an empty table may be given to a new process. Usually
+the given table allready has some values as if the new process inherited it's
+parents environment table.
 
 The macOS kernel is not a Unix process and it does not have an environment at
 all – not even an empty table.  When the kernel manufactures `launchd` (PID 1),
@@ -37,7 +38,13 @@ starts with an empty environment table.
 The environment begins to get populated by `launchd` before it spawns it's first
 child process. When the first system daemons, `syslogd` and `opendirectoryd` are
 started, `launchd` has allready populated the environment with a minimal
-default environment table.
+default environment table and each new process gets an environment containing
+theese values.
+
+It's important to understand that each process will have their own environment – there's no such thing as a master or system environment - just the contents are
+the same for a new process to begin with. When a process modifies it's
+environment, it is it's own environment that gets modified and it doesn't have
+any effect on other processes' environments.
 
 PATH is set to /usr/bin:/bin:/usr/sbin:/sbin. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
 
