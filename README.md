@@ -41,12 +41,6 @@ started, `launchd` has allready populated the environment with a minimal
 default environment table and each new process gets an environment containing
 theese values.
 
-It's important to understand that each process will have their own environment –
-there's no such thing as a master or system environment - just the contents are
-the same for a new process to begin with. When a process modifies it's
-environment, it is it's own environment that gets modified and it doesn't have
-any effect on other processes' environments.
-
 `PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
 
 ```sh
@@ -69,6 +63,14 @@ Apparently they call it "All standard utilities path":
 /* All standard utilities path. */
 #define`_PATH_STDPATH`"/usr/bin:/bin:/usr/sbin:/sbin"
 ```
+
+
+It's important to understand that each process will have their own environment –
+there's no such thing as a master or system environment - just the contents are
+the same for a new process to begin with. When a process modifies it's
+environment, it is it's own environment that gets modified and it doesn't have
+any effect on other processes' environments.
+
 
 
 when loginwindow has succesfully authenticated the user, launchd populates user-specific defaults HOME, USER,
