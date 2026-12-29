@@ -5,7 +5,7 @@
 * Copyright (c) 2026 Ville Jorma
 * SPDX-License-Identifier: MIT
 -->
-> [dump_env](https://github.com/vjorma/dump_env)
+> [dump\_env](https://github.com/vjorma/dump_env)
 > 
 > Copyright (c) 2026 Ville Jorma
 
@@ -41,12 +41,13 @@ started, `launchd` has allready populated the environment with a minimal
 default environment table and each new process gets an environment containing
 theese values.
 
-It's important to understand that each process will have their own environment – there's no such thing as a master or system environment - just the contents are
+It's important to understand that each process will have their own environment –
+there's no such thing as a master or system environment - just the contents are
 the same for a new process to begin with. When a process modifies it's
 environment, it is it's own environment that gets modified and it doesn't have
 any effect on other processes' environments.
 
-PATH is set to /usr/bin:/bin:/usr/sbin:/sbin. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
+`PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
 
 ```sh
 strings /sbin/launchd | grep "PATH="
@@ -66,7 +67,7 @@ Apparently they call it "All standard utilities path":
 
 ```
 /* All standard utilities path. */
-#define	_PATH_STDPATH	"/usr/bin:/bin:/usr/sbin:/sbin"
+#define`_PATH_STDPATH`"/usr/bin:/bin:/usr/sbin:/sbin"
 ```
 
 
@@ -81,32 +82,33 @@ named sockets.
 Later PATH is expanded by /usr/libexec/path_helper from /etc/zprofile or /etc/profile. Theese read /etc/paths
 and /etc/paths.d/*
 
-future path of /sbin/launchd and empty envp are compiled in XNU kernel binary bsd/kern/kern_exec.c.
-
-header.libsystem_c ( in paths.h
-
 Job-specific variables as .plist files unde /System/Library/LaunchDaemons, /Library/LaunchDaemons and LaunchAgents/
-
-
-
 
 # Environment of a running process
 
-PS lets you see the environment a process started with:
+PS lets you see the environment a process process has been started with:
 
 ```zsh
 ps eww -p PID
 ```
 
-Unfortunately this doesn't work with any system binaries any more because macOS has introduced application sandboxing and signed system volume.
+Unfortunately this doesn't work with any system binaries any more because macOS
+has introduced application sandboxing and signed system volume.
 
-# The Shell 
+# The Shell
 
-When you start a shell - any shell in any way - the environment will look completely different. Even if you don't set any variables in shell startup scripts yourself, the shell certainly does. Even the terminal emulator program you use to start the shell can alter the environment.
+When you start a shell - any shell in any way - the environment will look
+very different. Even if you don't set any variables in shell startup scripts
+yourself, the shell certainly does. Even the terminal emulator program you use
+to start the shell can alter the environment.
 
 # The dump\_env utility
 
-This little app allows you to see the environment as it is before a shell has altered it. Obviously you can't run it from a shell to do that. That's why it builds as a macOS application bundle you can run by double-clicking it in Finder. It needs to be an app and not a single command line binary because when you start a command line binary with Finder, it will start a shell first!
+This little app allows you to see the environment as it is before a shell has
+altered it. Obviously you can't run it from a shell to do that. That's why it
+builds as a macOS application bundle you can run by double-clicking it in
+Finder. It needs to be an app and not a single command line binary because when
+you start a command line binary with Finder, it will start a shell first!
 
 # Building and Installing
 
