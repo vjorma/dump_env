@@ -11,41 +11,36 @@
 
 # Understanding the macOS PATH
 
-This article is a learning in process and it's guaranteed to caontain errors.
+This article is a learning in process and it's guaranteed to contain errors.
 
-The environment variables (*especially* `PATH` many others) affect the way your
-system works in so many ways that sometimes it may seem confusing and even
-mysterious.
+The environment variables (*especially* `PATH`) affect the way macOS works in
+so many ways that sometimes it may seem confusing and even mysterious.
 
-Understanding the environment is crucial for secure, predictable and
-reproducible system administration.
+Understanding this is crucial for secure, predictable and reproducible system
+administration.
 
-The Posix standard requires that every new process that is started must be given
-an environment. In a Unix system this is implemented so that a pointer
-(`extern char **environ;`) is given to the newly created process. This pointer
-points to an array of null-terminated strings. This array is also called the
-environment table. Each string is a name-value pair of format `NAME=VALUE` and
-is also called an environment variable.
+The POSIX standard requires that every new process that is started must be given
+an environment. This is implemented so that a pointer (`extern char **environ;`)
+is given to the newly created process. This pointer points to a NULL-terminated
+array of pointers to strings.  We call this the environment table. Each string
+is a name-value pair of the form of `NAME=VALUE` and is called an environment
+variable.
 
 In this context, the standard doesn't require the environment table to contain
-any environment variables: an empty table may be given to a new process. Usually
-the given table allready has some values as if the new process inherited it's
-parents environment table.
+any environment variables: an empty table (an array whose first and only element
+is NULL) may be given to a new process.
 
-The macOS kernel is not a Unix process and it does not have an environment at
-all – not even an empty table.  When the kernel manufactures `launchd` (PID 1),
-it explicitly sets launchd's environment pointer to null. That is, `launchd`
-starts with an empty environment table.
+In practice, a new process usually starts with a copy of its parent's
+environment because standard wrappers (such as `execvp()` and `posix_spawnp()`)
+forward `environ` by default.
 
-The environment begins to get populated by `launchd` before it spawns it's first
-child process. When the first system daemons, `syslogd` and `opendirectoryd` are
-started, `launchd` has allready populated the environment with a minimal
-default environment table and each new process gets an environment containing
-theese values.
+The macOS kernel is not a Unix process and it does not have an environment of
+its own. When the kernel manufactures `launchd` (PID 1), it passes no
+environment variables and `launchd` starts with an empty environment
+(environ[0] == NULL).
 
-`PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. Where did launchd get this
-idea? It's hardcoded as a string constant inside /sbin/launchd binary as you
-can see:
+`PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. 
+It's hardcoded as a string constant inside /sbin/launchd binary.
 
 ```sh
 strings /sbin/launchd | grep "PATH="
