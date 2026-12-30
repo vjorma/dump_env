@@ -41,7 +41,9 @@ started, `launchd` has allready populated the environment with a minimal
 default environment table and each new process gets an environment containing
 theese values.
 
-`PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. Where did launchd get this idea? It's hardcoded as a string constant inside /sbin/launchd binary as you can see:
+`PATH` is set to `/usr/bin:/bin:/usr/sbin:/sbin`. Where did launchd get this
+idea? It's hardcoded as a string constant inside /sbin/launchd binary as you
+can see:
 
 ```sh
 strings /sbin/launchd | grep "PATH="
@@ -50,9 +52,8 @@ strings /sbin/launchd | grep "PATH="
 > PATH=/usr/bin:/bin:/usr/sbin:/sbin
 
 
-It has been injected there
-at compile-time via a C preprocessor macro _PATH_STDPATH from a header file. Just for fun, you
-can see it there:
+It has been injected there at compile-time via a C preprocessor macro 
+`_PATH_STDPATH` from a header file. Just for fun, you can see it there:
 
 ```sh
 grep -B 1 _PATH_STDPATH  `xcrun --show-sdk-path`/usr/include/paths.h
@@ -65,11 +66,13 @@ Apparently they call it "All standard utilities path":
 ```
 
 
-It's important to understand that each process will have their own environment –
-there's no such thing as a master or system environment - just the contents are
-the same for a new process to begin with. When a process modifies it's
-environment, it is it's own environment that gets modified and it doesn't have
-any effect on other processes' environments.
+It's important to understand that each process will have their own environment
+– there's no such thing the  master or the system environment. It may feel like
+that but it's just `launchd` copying it's own environment to the new processes
+it creates.
+
+When a process modifies it's environment, it is it's own environment that gets
+modified and it doesn't have any effect on other processes' environments.
 
 
 
