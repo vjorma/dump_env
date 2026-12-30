@@ -4,16 +4,18 @@
 * 
 * Copyright (c) 2026 Ville Jorma
 * SPDX-License-Identifier: MIT
--->
 > [dump\_env](https://github.com/vjorma/dump_env)
 > 
 > Copyright (c) 2026 Ville Jorma
+-->
 
-# The MacOS Environment variables
+# Understanding the macOS PATH
 
-The environment variables (*especially* `PATH` but also `LD_LIBRARY_PATH` and
-many others) affect the way your system works in so many ways that sometimes it
-may seem confusing and even mysterious.
+This article is a learning in process and it's guaranteed to caontain errors.
+
+The environment variables (*especially* `PATH` many others) affect the way your
+system works in so many ways that sometimes it may seem confusing and even
+mysterious.
 
 Understanding the environment is crucial for secure, predictable and
 reproducible system administration.
